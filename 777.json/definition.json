@@ -1,0 +1,649 @@
+{
+  "name": "Boeing 777X \u2013 Air India One (VVIP) v2 HUD",
+  "description": "Realistic Boeing 777-9 (777X) for GeoFS Web. Foldable wingtips (K). Cabin lights (L). Full HUD with animated PFD/ND/EICAS placeholders.",
+  "mass": 351000,
+  "dragFactor": 3.2,
+  "minimumSpeed": 140,
+  "zeroRPMAltitude": 90000,
+  "minRPM": 1000,
+  "maxRPM": 20000,
+  "driveRatio": 0.25,
+  "engineInertia": 6,
+  "startupTime": 20,
+  "shutdownTime": 40,
+  "autopilot": {
+    "pitchAnglePID": [
+      0.008,
+      0.0009,
+      0.03
+    ],
+    "elevatorPitchPID": [
+      0.008,
+      0.0004,
+      8e-07
+    ],
+    "bankAnglePID": [
+      0.06,
+      0.0004,
+      0.015
+    ],
+    "aileronsRollPID": [
+      0.06,
+      0.0004,
+      8e-07
+    ],
+    "throttlePID": [
+      0.04,
+      0,
+      0
+    ]
+  },
+  "instruments": {
+    "pfd": {
+      "overlay": {
+        "url": "cockpit/pfd/pfd.png",
+        "size": {
+          "x": 512,
+          "y": 512
+        },
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "drawOrder": 1
+      },
+      "animations": [
+        {
+          "value": "view",
+          "type": "show",
+          "eq": "cockpit"
+        },
+        {
+          "type": "translateY",
+          "value": "kias",
+          "ratio": -0.18,
+          "offset": 0,
+          "min": 0,
+          "max": 1200
+        },
+        {
+          "type": "rotate",
+          "value": "aroll",
+          "ratio": -1,
+          "min": -180,
+          "max": 180
+        }
+      ]
+    },
+    "nd": {
+      "overlay": {
+        "url": "cockpit/nd/nd.png",
+        "size": {
+          "x": 512,
+          "y": 128
+        },
+        "drawOrder": 1
+      },
+      "animations": [
+        {
+          "value": "view",
+          "type": "show",
+          "eq": "cockpit"
+        },
+        {
+          "type": "rotate",
+          "value": "heading360",
+          "ratio": -1
+        }
+      ]
+    },
+    "eicas": {
+      "overlay": {
+        "url": "cockpit/eicas/eicas.png",
+        "size": {
+          "x": 400,
+          "y": 150
+        },
+        "drawOrder": 1
+      },
+      "animations": [
+        {
+          "value": "view",
+          "type": "show",
+          "eq": "cockpit"
+        },
+        {
+          "type": "translateY",
+          "value": "rpm",
+          "ratio": -0.0005
+        }
+      ]
+    },
+    "hud_fd": {
+      "overlay": {
+        "url": "cockpit/hud/fd.png",
+        "size": {
+          "x": 512,
+          "y": 128
+        },
+        "drawOrder": 2
+      },
+      "animations": [
+        {
+          "value": "view",
+          "type": "show",
+          "eq": "cockpit"
+        },
+        {
+          "type": "translateY",
+          "value": "fdPitch",
+          "ratio": -1
+        }
+      ]
+    }
+  },
+  "parts": [
+    {
+      "name": "engine_left",
+      "type": "engine",
+      "thrust": 4700000000,
+      "reverseThrust": 1200000000,
+      "forceDirection": "Y",
+      "contrail": true,
+      "points": {
+        "forceSourcePoint": [
+          -14.0,
+          4.0,
+          -2.5
+        ],
+        "contrailAnchor": [
+          -14.0,
+          -30,
+          -2.5
+        ]
+      },
+      "model": "models/engine_left.gltf"
+    },
+    {
+      "name": "engine_right",
+      "type": "engine",
+      "thrust": 4700000000,
+      "reverseThrust": 1200000000,
+      "forceDirection": "Y",
+      "contrail": true,
+      "points": {
+        "forceSourcePoint": [
+          14.0,
+          4.0,
+          -2.5
+        ],
+        "contrailAnchor": [
+          14.0,
+          -30,
+          -2.5
+        ]
+      },
+      "model": "models/engine_right.gltf"
+    },
+    {
+      "name": "aileron_left",
+      "type": "airfoil",
+      "node": "aileron_left_node",
+      "area": 6,
+      "position": [
+        -18,
+        -4,
+        2
+      ],
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "roll",
+          "ratio": -30
+        }
+      ]
+    },
+    {
+      "name": "aileron_right",
+      "type": "airfoil",
+      "node": "aileron_right_node",
+      "area": 6,
+      "position": [
+        18,
+        -4,
+        2
+      ],
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "roll",
+          "ratio": 30
+        }
+      ]
+    },
+    {
+      "name": "elevator_left",
+      "type": "airfoil",
+      "node": "elevator_left_node",
+      "area": 8,
+      "position": [
+        0,
+        -22,
+        1
+      ],
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "pitch",
+          "ratio": 25
+        }
+      ]
+    },
+    {
+      "name": "elevator_right",
+      "type": "airfoil",
+      "node": "elevator_right_node",
+      "area": 8,
+      "position": [
+        0,
+        -22,
+        -1
+      ],
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "X",
+          "value": "pitch",
+          "ratio": 25
+        }
+      ]
+    },
+    {
+      "name": "rudder",
+      "type": "airfoil",
+      "node": "rudder_node",
+      "area": 20,
+      "forceDirection": "X",
+      "points": {
+        "forceSourcePoint": [
+          0,
+          -11,
+          3
+        ]
+      },
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Z",
+          "value": "yaw",
+          "ratio": -23
+        }
+      ]
+    },
+    {
+      "name": "wing_left",
+      "type": "airfoil",
+      "node": "wingLeft0",
+      "area": 500,
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          -10,
+          3,
+          -2
+        ]
+      },
+      "stallIncidence": 11,
+      "zeroLiftIncidence": 12,
+      "rotation": [
+        -2,
+        -5,
+        0
+      ],
+      "stalls": true
+    },
+    {
+      "name": "wing_right",
+      "type": "airfoil",
+      "node": "wingRight0",
+      "area": 500,
+      "forceDirection": "Z",
+      "points": {
+        "forceSourcePoint": [
+          10,
+          3,
+          -2
+        ]
+      },
+      "stallIncidence": 11,
+      "zeroLiftIncidence": 12,
+      "rotation": [
+        -2,
+        5,
+        0
+      ],
+      "stalls": true
+    },
+    {
+      "name": "wingtip_left",
+      "node": "wingtip_left_node",
+      "position": [
+        -47,
+        -2,
+        3
+      ],
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Z",
+          "value": "wingtipPosition",
+          "ratio": -35,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "translate",
+          "axis": "Y",
+          "value": "wingtipPosition",
+          "ratio": -0.5
+        }
+      ],
+      "model": "models/wingtip_left.gltf"
+    },
+    {
+      "name": "wingtip_right",
+      "node": "wingtip_right_node",
+      "position": [
+        47,
+        -2,
+        3
+      ],
+      "animations": [
+        {
+          "type": "rotate",
+          "axis": "Z",
+          "value": "wingtipPosition",
+          "ratio": 35,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "translate",
+          "axis": "Y",
+          "value": "wingtipPosition",
+          "ratio": -0.5
+        }
+      ],
+      "model": "models/wingtip_right.gltf"
+    },
+    {
+      "name": "nav_left",
+      "light": "red",
+      "position": [
+        -38,
+        -4,
+        3
+      ],
+      "animations": [
+        {
+          "type": "show",
+          "value": "night"
+        }
+      ]
+    },
+    {
+      "name": "nav_right",
+      "light": "green",
+      "position": [
+        38,
+        -4,
+        3
+      ],
+      "animations": [
+        {
+          "type": "show",
+          "value": "night"
+        }
+      ]
+    },
+    {
+      "name": "beacon",
+      "light": "white",
+      "animations": [
+        {
+          "type": "show",
+          "value": "strobe"
+        }
+      ],
+      "position": [
+        0,
+        -3.5,
+        2
+      ]
+    },
+    {
+      "name": "cabin_light",
+      "node": "cabin_light_node",
+      "light": "warm_internal",
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "animations": [
+        {
+          "type": "show",
+          "value": "night"
+        },
+        {
+          "type": "show",
+          "value": "cabinLightsOn",
+          "eq": true
+        }
+      ]
+    }
+  ],
+  "cameras": {
+    "follow": {
+      "distance": 220
+    },
+    "cockpit": {
+      "position": [
+        -1.8,
+        20.0,
+        2.6
+      ],
+      "orientation": [
+        0,
+        -12,
+        0
+      ],
+      "FOV": 1.1
+    },
+    "Wheels back": {
+      "position": [
+        0,
+        -12,
+        -4
+      ],
+      "orientation": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Left wing": {
+      "position": [
+        -8,
+        -6,
+        6
+      ],
+      "orientation": [
+        -100,
+        -8,
+        0
+      ]
+    },
+    "Right wing": {
+      "position": [
+        8,
+        -6,
+        6
+      ],
+      "orientation": [
+        100,
+        -8,
+        0
+      ]
+    },
+    "Tail": {
+      "position": [
+        0,
+        -40,
+        18
+      ],
+      "orientation": [
+        0,
+        -20,
+        0
+      ]
+    }
+  },
+  "contactProperties": {
+    "wheel": {
+      "frictionCoef": 6,
+      "dynamicFriction": 0.01,
+      "rollingFriction": 1e-05,
+      "lockSpeed": 0.008,
+      "damping": 1
+    },
+    "frame": {
+      "frictionCoef": 2,
+      "dynamicFriction": 0.01,
+      "damping": 1
+    },
+    "airfoil": {
+      "frictionCoef": 2,
+      "dynamicFriction": 0.01,
+      "damping": 1
+    }
+  },
+  "soundSet": "custom_ge9x_vvip",
+  "sounds": [
+    {
+      "id": "ge9x_idle",
+      "file": "sounds/ge9x_idle.ogg",
+      "effects": {
+        "volume": {
+          "value": "rpm",
+          "ramp": [
+            0,
+            2000,
+            5000,
+            20000
+          ]
+        }
+      }
+    },
+    {
+      "id": "ge9x_spool",
+      "file": "sounds/ge9x_spool.ogg",
+      "effects": {
+        "volume": {
+          "value": "thrust",
+          "ramp": [
+            0,
+            5000,
+            15000,
+            20000
+          ]
+        }
+      }
+    },
+    {
+      "id": "ge9x_takeoff",
+      "file": "sounds/ge9x_takeoff.ogg",
+      "effects": {
+        "volume": {
+          "value": "thrust",
+          "ramp": [
+            0,
+            10000,
+            20000,
+            20000
+          ]
+        }
+      }
+    },
+    {
+      "id": "cabin_ambience",
+      "file": "sounds/cabin_ambience.ogg",
+      "fadeDuration": 1000
+    },
+    {
+      "id": "reverse",
+      "file": "sounds/reverse_whine.ogg"
+    }
+  ],
+  "variables": {
+    "wingtipPosition": 0,
+    "cabinLightsOn": false
+  },
+  "actions": [
+    {
+      "name": "Toggle Wingtip Fold",
+      "key": "K",
+      "type": "toggleVariable",
+      "variable": "wingtipPosition",
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Toggle Cabin Lights",
+      "key": "L",
+      "type": "toggleVariable",
+      "variable": "cabinLightsOn",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ]
+}

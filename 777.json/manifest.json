@@ -1,0 +1,8 @@
+{
+  "name": "Boeing 777X \u2013 Air India One (VVIP) v2 HUD",
+  "author": "Converted by ChatGPT",
+  "version": "2.0",
+  "model": "models/structure.gltf",
+  "thumbnail": "thumbnail.png",
+  "definition": "definition.json"
+}
